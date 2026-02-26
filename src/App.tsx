@@ -13,7 +13,8 @@ import {
   Info,
   ChevronRight,
   Trophy,
-  AlertCircle
+  AlertCircle,
+  RotateCcw
 } from 'lucide-react';
 import { 
   BarChart, 
@@ -189,6 +190,29 @@ export default function App() {
     setCriteria(criteria.map(c => c.id === id ? { ...c, description } : c));
   };
 
+  const resetCriteria = () => {
+    if (window.confirm('Are you sure you want to reset all criteria and parameters to defaults? This will also reset your options to ensure compatibility.')) {
+      setCriteria(INITIAL_CRITERIA);
+      setOpexFactor(15);
+      setOptions(INITIAL_OPTIONS);
+    }
+  };
+
+  const resetOptions = () => {
+    if (window.confirm('Are you sure you want to reset all options and scores?')) {
+      setOptions(INITIAL_OPTIONS);
+    }
+  };
+
+  const resetAll = () => {
+    if (window.confirm('Are you sure you want to reset the entire assessment? All data will be lost.')) {
+      setCriteria(INITIAL_CRITERIA);
+      setOptions(INITIAL_OPTIONS);
+      setOpexFactor(15);
+      setActiveTab('criteria');
+    }
+  };
+
   const addSubCriteria = (criteriaId: string) => {
     setCriteria(criteria.map(c => {
       if (c.id === criteriaId) {
@@ -305,27 +329,36 @@ export default function App() {
             </div>
           </div>
           
-          <nav className="flex gap-1 bg-gray-100 p-1 rounded-xl">
-            {[
-              { id: 'criteria', label: 'Criteria', icon: Settings2 },
-              { id: 'options', label: 'Options', icon: Plus },
-              { id: 'results', label: 'Results', icon: BarChart3 },
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id as any)}
-                className={cn(
-                  "flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200",
-                  activeTab === tab.id 
-                    ? "bg-white text-emerald-600 shadow-sm" 
-                    : "text-gray-500 hover:text-gray-700 hover:bg-gray-200"
-                )}
-              >
-                <tab.icon size={16} />
-                {tab.label}
-              </button>
-            ))}
-          </nav>
+          <div className="flex items-center gap-4">
+            <nav className="flex gap-1 bg-gray-100 p-1 rounded-xl">
+              {[
+                { id: 'criteria', label: 'Criteria', icon: Settings2 },
+                { id: 'options', label: 'Options', icon: Plus },
+                { id: 'results', label: 'Results', icon: BarChart3 },
+              ].map((tab) => (
+                <button
+                  key={tab.id}
+                  onClick={() => setActiveTab(tab.id as any)}
+                  className={cn(
+                    "flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200",
+                    activeTab === tab.id 
+                      ? "bg-white text-emerald-600 shadow-sm" 
+                      : "text-gray-500 hover:text-gray-700 hover:bg-gray-200"
+                  )}
+                >
+                  <tab.icon size={16} />
+                  {tab.label}
+                </button>
+              ))}
+            </nav>
+            <button
+              onClick={() => window.location.reload()}
+              className="p-2 text-gray-400 hover:text-emerald-600 hover:bg-emerald-50 rounded-xl transition-all"
+              title="Reload Application"
+            >
+              <RotateCcw size={20} />
+            </button>
+          </div>
         </div>
       </header>
 
@@ -345,6 +378,20 @@ export default function App() {
                   <p className="text-gray-500 mt-1">Define the relative importance of each qualitative factor and financial multipliers.</p>
                 </div>
                 <div className="flex gap-4">
+                  <button
+                    onClick={() => window.location.reload()}
+                    className="p-2 text-gray-400 hover:text-emerald-600 hover:bg-emerald-50 rounded-xl transition-all"
+                    title="Refresh Page"
+                  >
+                    <RotateCcw size={18} />
+                  </button>
+                  <button
+                    onClick={resetCriteria}
+                    className="flex items-center gap-2 text-gray-400 hover:text-emerald-600 hover:bg-emerald-50 px-4 py-2 rounded-xl text-sm font-bold transition-all"
+                  >
+                    <RotateCcw size={16} />
+                    Reset Criteria
+                  </button>
                   <button
                     onClick={addCriteria}
                     className="flex items-center gap-2 bg-emerald-600 text-white px-4 py-2 rounded-xl font-bold shadow-sm hover:bg-emerald-700 transition-all"
@@ -483,14 +530,30 @@ export default function App() {
                   <h2 className="text-2xl font-bold text-gray-900">Options Assessment</h2>
                   <p className="text-gray-500 mt-1">Score each option (0-100) against the criteria and input costs.</p>
                 </div>
-                <button
-                  onClick={addOption}
-                  disabled={options.length >= 10}
-                  className="flex items-center gap-2 bg-emerald-600 text-white px-6 py-2.5 rounded-xl font-bold shadow-lg shadow-emerald-200 hover:bg-emerald-700 disabled:opacity-50 disabled:shadow-none transition-all"
-                >
-                  <Plus size={20} />
-                  Add Option ({options.length}/10)
-                </button>
+                <div className="flex gap-4">
+                  <button
+                    onClick={() => window.location.reload()}
+                    className="p-2 text-gray-400 hover:text-emerald-600 hover:bg-emerald-50 rounded-xl transition-all"
+                    title="Refresh Page"
+                  >
+                    <RotateCcw size={18} />
+                  </button>
+                  <button
+                    onClick={resetOptions}
+                    className="flex items-center gap-2 text-gray-400 hover:text-emerald-600 hover:bg-emerald-50 px-4 py-2 rounded-xl text-sm font-bold transition-all"
+                  >
+                    <RotateCcw size={16} />
+                    Reset Options
+                  </button>
+                  <button
+                    onClick={addOption}
+                    disabled={options.length >= 10}
+                    className="flex items-center gap-2 bg-emerald-600 text-white px-6 py-2.5 rounded-xl font-bold shadow-lg shadow-emerald-200 hover:bg-emerald-700 disabled:opacity-50 disabled:shadow-none transition-all"
+                  >
+                    <Plus size={20} />
+                    Add Option ({options.length}/10)
+                  </button>
+                </div>
               </div>
 
               <div className="space-y-8">
@@ -660,6 +723,29 @@ export default function App() {
               exit={{ opacity: 0, y: -10 }}
               className="space-y-8"
             >
+              <div className="flex items-center justify-between">
+                <div>
+                  <h2 className="text-2xl font-bold text-gray-900">Assessment Results</h2>
+                  <p className="text-gray-500 mt-1">Comprehensive analysis of performance, cost, and value for all project options.</p>
+                </div>
+                <div className="flex items-center gap-4">
+                  <button
+                    onClick={() => window.location.reload()}
+                    className="p-2 text-gray-400 hover:text-emerald-600 hover:bg-emerald-50 rounded-xl transition-all"
+                    title="Refresh Page"
+                  >
+                    <RotateCcw size={18} />
+                  </button>
+                  <button
+                    onClick={resetAll}
+                    className="flex items-center gap-2 text-gray-400 hover:text-red-600 hover:bg-red-50 px-4 py-2 rounded-xl text-sm font-bold transition-all"
+                  >
+                    <RotateCcw size={16} />
+                    Reset All Data
+                  </button>
+                </div>
+              </div>
+
               {/* Summary Cards */}
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <div className="bg-white p-6 rounded-3xl border border-gray-200 shadow-sm">
